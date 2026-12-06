@@ -14,7 +14,7 @@ The application uses Supabase as its backend service to manage user authenticati
 
 The Student Task System is deployed and accessible online:
 
-**Live Application:** https://YOUR-VERCEL-URL.vercel.app
+**Live Application:** https://student-task-system-umber.vercel.app
 
 
 ## 2. Technologies Used
