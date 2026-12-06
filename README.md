@@ -1,10 +1,21 @@
 # Student Task System
 
+A web-based task management application designed to help students organise, manage and keep track of their academic tasks.
+
 ## 1. Project Overview
 
-Student Task System is a web-based task management application developed to help students organise, manage and keep track of their academic tasks.
+The Student Task System allows students to create individual accounts and manage their academic tasks through a personalised dashboard.
 
-The application allows students to create individual accounts and manage their tasks through a personalised dashboard. Each user has their own private task records, ensuring that their information is separated from other users.
+Users can create, edit, complete and delete tasks, set task priorities and due dates, and monitor their task completion progress.
+
+The application uses Supabase as its backend service to manage user authentication, store application data and protect individual student records.
+
+## Live Demo
+
+The Student Task System is deployed and accessible online:
+
+**Live Application:** https://YOUR-VERCEL-URL.vercel.app
+
 
 ## 2. Technologies Used
 
@@ -25,41 +36,45 @@ The application allows students to create individual accounts and manage their t
 - Visual Studio Code
 - Node.js
 - npm
-- Git and GitHub
+- Git
+- GitHub
 
 ## 3. Main Features
 
 ### User Authentication
 - User registration and login.
-- Secure authentication using Supabase.
-- Individual accounts for each student.
+- Individual student accounts.
+- Authentication session management.
 - Logout functionality.
 
 ### Task Management
 - Create new tasks.
-- Edit existing task details.
-- Set task priorities (High, Medium and Low).
-- Assign due dates to tasks.
+- Edit existing tasks.
+- Set task priorities: High, Medium and Low.
+- Assign due dates.
 - Mark tasks as completed.
 - Delete tasks.
-- Automatically organise tasks according to due dates and priorities.
+- Automatically sort tasks according to due dates and priorities.
+- Search and filter tasks.
 
 ### Dashboard
 - Display total tasks.
-- Display pending and completed tasks.
+- Display pending tasks.
+- Display completed tasks.
 - Show overall task completion progress.
-- Provide a quick overview of upcoming tasks.
+- Provide an overview of upcoming tasks.
 
 ### Profile Management
 - Update username.
 - Update full name.
 - Upload a profile picture.
-- Display the user's registered email address.
+- Display the registered email address.
 
 ### Security
+- Individual user accounts.
 - User-specific task records.
 - Row Level Security (RLS) policies.
-- Users can only access and manage their own tasks and profile information.
+- Users can only access and manage their own task records.
 
 ### Responsive Interface
 - Responsive layout for desktop, tablet and mobile devices.
@@ -72,31 +87,37 @@ student-task-system/
 ├── public/
 │
 ├── src/
-│   ├── pages/
-│   │   ├── Login.jsx
-│   │   └── Dashboard.jsx
+│   ├── assets/
 │   │
-│   ├── App.jsx
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   └── Login.jsx
+│   │
 │   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   ├── main.jsx
 │   └── supabaseClient.js
 │
-├── .env.local
 ├── .gitignore
+├── eslint.config.js
 ├── index.html
+├── package-lock.json
 ├── package.json
-└── README.md
+├── README.md
+├── SUPABASE_AVATAR_SETUP.md
+└── vite.config.js
 ```
 
-*Note: The structure above shows the main project files. Additional files may be present depending on the final implementation.*
+*Note: The structure above shows the main application files. Generated folders such as `node_modules` and `dist`, and local environment files, are not included in the GitHub repository.*
 
 ## 5. Prerequisites
 
-Before running the application, make sure you have installed:
+Before running the application, install:
 
-- Node.js
-- npm
+- Node.js and npm
 - Git
-- Visual Studio Code
+- Visual Studio Code (recommended)
 
 A Supabase account and project are also required.
 
@@ -110,7 +131,7 @@ Open a terminal and run:
 git clone YOUR_GITHUB_REPOSITORY_LINK
 ```
 
-Navigate into the project directory:
+Navigate to the project folder:
 
 ```bash
 cd student-task-system
@@ -130,7 +151,7 @@ Create a Supabase project at:
 
 https://supabase.com/
 
-After creating the project, obtain the following credentials from the Supabase project settings:
+Obtain the following from your Supabase project:
 
 - Project URL
 - Publishable Key
@@ -146,33 +167,35 @@ VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 
 Replace the placeholder values with your own Supabase credentials.
 
+Do not upload `.env.local` to GitHub.
+
 ### Step 4: Configure the Database
 
-Create the required database tables in the Supabase SQL Editor.
+Set up the required database tables in the Supabase SQL Editor.
 
 The application uses two main tables:
 
 **profiles**
-- id
-- username
-- full_name
-- avatar_url
-- created_at
-- updated_at
+- `id`
+- `username`
+- `full_name`
+- `avatar_url`
+- `created_at`
+- `updated_at`
 
 **tasks**
-- id
-- user_id
-- title
-- priority
-- due_date
-- completed
-- created_at
-- updated_at
+- `id`
+- `user_id`
+- `title`
+- `priority`
+- `due_date`
+- `completed`
+- `created_at`
+- `updated_at`
 
-Enable Row Level Security (RLS) for both tables and configure policies to ensure that authenticated users can only access their own records.
+Enable Row Level Security (RLS) and configure the required policies for both tables.
 
-The tasks table uses the authenticated user's ID as the owner of each task.
+The policies should ensure that authenticated users can only access and manage their own records.
 
 ### Step 5: Configure Supabase Storage
 
@@ -184,6 +207,8 @@ avatars
 
 Configure the bucket and its storage policies to allow users to upload and manage their own profile pictures.
 
+Refer to `SUPABASE_AVATAR_SETUP.md` for the avatar storage setup instructions.
+
 ### Step 6: Run the Application
 
 Start the development server:
@@ -194,15 +219,13 @@ npm run dev
 
 Open the local URL displayed in the terminal, usually:
 
-```text
 http://localhost:5173
-```
 
 The application is now ready to use.
 
 ## 7. Build and Deployment Instructions
 
-To create a production build, run:
+To generate a production build, run:
 
 ```bash
 npm run build
@@ -212,16 +235,16 @@ The production files will be generated in the `dist` directory.
 
 The application can be deployed using a hosting platform such as Vercel or Netlify.
 
-For deployment:
+General deployment steps:
 
 1. Push the project to GitHub.
 2. Import the GitHub repository into your chosen hosting platform.
-3. Configure the build command as `npm run build`.
-4. Configure the output directory as `dist`.
-5. Add the Supabase Project URL and Publishable Key as environment variables.
+3. Set the build command to `npm run build`.
+4. Set the output directory to `dist`.
+5. Add the Supabase Project URL and Publishable Key as environment variables in the hosting platform.
 6. Deploy the application.
 
-Make sure the Supabase project is configured correctly before testing the deployed application.
+Make sure the Supabase project and its authentication settings are configured correctly before testing the deployed application.
 
 ## 8. Backend Integration
 
@@ -231,27 +254,27 @@ The application uses Supabase as its backend service.
 
 **Supabase PostgreSQL Database** stores student profile information and task records.
 
-**Row Level Security (RLS)** protects user data by ensuring that database operations are restricted to records owned by the authenticated user.
+**Row Level Security (RLS)** restricts database access according to the authenticated user's identity and record ownership.
 
 **Supabase Storage** stores profile pictures uploaded by users.
 
-Together, these services allow the application to provide individual student accounts, task management functionality and secure access to user-specific information.
+Together, these services allow students to manage their tasks while keeping each user's records separate.
 
 ## 9. Security and Data Privacy
 
-The application implements Row Level Security (RLS) to prevent users from accessing or modifying another student's records.
+Row Level Security (RLS) is enabled on the `profiles` and `tasks` tables.
 
-For the tasks table, access policies use the authenticated user's ID to verify ownership.
-
-For example:
+For the tasks table, the ownership condition uses:
 
 ```sql
 auth.uid() = user_id
 ```
 
-This condition ensures that a user can only access task records associated with their own account.
+This checks whether the currently authenticated user's ID matches the `user_id` associated with a task.
 
-The profiles table also applies user-specific access policies.
+The application uses appropriate policies for viewing, creating, updating and deleting task records.
+
+This ensures that students cannot access or modify another student's tasks through the database.
 
 ## 10. Author
 
@@ -261,4 +284,4 @@ The profiles table also applies user-specific access policies.
 
 ---
 
-**Note:** Never upload your `.env.local` file or expose private credentials in the GitHub repository.
+**Security Note:** Never upload `.env.local` or expose private credentials in the GitHub repository.
