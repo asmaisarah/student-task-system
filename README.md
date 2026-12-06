@@ -10,7 +10,7 @@ Users can create, edit, complete and delete tasks, set task priorities and due d
 
 The application uses Supabase as its backend service to manage user authentication, store application data and protect individual student records.
 
-## Live Demo
+### Live Demo
 
 The Student Task System is deployed and accessible online:
 
